@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interactive ML Model Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Plotly for charts -->
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <!-- TensorFlow.js for in-browser training -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <h1 class="title">Interactive ML Model Explorer</h1>
+      <p class="subtitle">Enter points → pick an algorithm → train → visualize predictions + performance.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2 class="panel__title">1) Data</h2>
+
+      <div class="row">
+        <div class="field">
+          <label class="label" for="datasetPreset">Preset</label>
+          <select id="datasetPreset" class="select">
+            <option value="">— Choose a preset —</option>
+            <optgroup label="Regression (1D)">
+              <option value="reg_line">Linear-ish line</option>
+              <option value="reg_curve">Non-linear curve</option>
+            </optgroup>
+            <optgroup label="Classification (2D)">
+              <option value="clf_blobs">Two blobs (binary)</option>
+              <option value="clf_xor">XOR (binary)</option>
+              <option value="clf_3class">Three classes</option>
+            </optgroup>
+            <optgroup label="Clustering (2D)">
+              <option value="clu_blobs">Three clusters</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="field field--grow">
+          <label class="label" for="notes">Notes</label>
+          <div id="notes" class="note">Pick an algorithm to see the required columns.</div>
+        </div>
+      </div>
+
+      <div class="tableWrap">
+        <table class="table" aria-label="Data points">
+          <thead>
+            <tr id="dataHeaderRow"></tr>
+          </thead>
+          <tbody id="dataBody"></tbody>
+        </table>
+      </div>
+
+      <div class="row row--actions">
+        <button id="addRow" class="button">Add row</button>
+        <button id="clearData" class="button button--secondary">Clear</button>
+        <button id="usePreset" class="button button--secondary">Load preset</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2 class="panel__title">2) Model</h2>
+
+      <div class="row">
+        <div class="field field--grow">
+          <label class="label" for="algorithm">Algorithm</label>
+          <select id="algorithm" class="select">
+            <optgroup label="Regression">
+              <option value="linear_regression">Linear Regression (TensorFlow.js)</option>
+            </optgroup>
+            <optgroup label="Classification">
+              <option value="logistic_regression">Logistic Regression (TensorFlow.js)</option>
+              <option value="knn">KNN (JS, exact)</option>
+              <option value="naive_bayes">Gaussian Naive Bayes (JS)</option>
+              <option value="svm_linear">Linear SVM (TensorFlow.js)</option>
+              <option value="decision_stump">Decision Tree (stump, JS)</option>
+              <option value="random_forest_stumps">Random Forest (stumps, JS)</option>
+              <option value="neural_net">Neural Network (TensorFlow.js)</option>
+            </optgroup>
+            <optgroup label="Clustering">
+              <option value="kmeans">K-Means (JS)</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="label" for="autoTrain">Auto-train</label>
+          <select id="autoTrain" class="select">
+            <option value="on" selected>On</option>
+            <option value="off">Off</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="hyperparams" class="hyper"></div>
+
+      <div class="row row--actions">
+        <button id="train" class="button button--primary">Train & Update</button>
+        <button id="stop" class="button button--secondary" disabled>Stop Training</button>
+      </div>
+
+      <div class="status">
+        <div id="statusText" class="status__text">Ready.</div>
+        <div id="errorText" class="status__error" role="alert"></div>
+      </div>
+
+      <div class="metrics">
+        <h3 class="metrics__title">Performance</h3>
+        <div id="metricsGrid" class="metrics__grid"></div>
+      </div>
+    </section>
+
+    <section class="viz">
+      <div class="viz__top">
+        <div class="viz__card">
+          <h2 class="viz__title">Visualization</h2>
+          <div id="plot" class="plot"></div>
+        </div>
+      </div>
+
+      <div class="viz__bottom">
+        <div class="viz__card">
+          <h2 class="viz__title">Training History</h2>
+          <div id="history" class="plot plot--small"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__left">
+        <span></span>
+      </div>
+      <div class="footer__right">
+        <div class="help">
+          <button id="helpButton" class="help__btn" aria-label="How this app works" title="How this app works">i</button>
+          <div id="helpCard" class="helpCard" role="note" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
